@@ -1,6 +1,10 @@
 # IUR0AHX 工具箱
 
-静态工具导航站。React + Vite 构建，产出纯静态文件，Nginx 托管，樱花 FRP 内网穿透。
+静态工具导航站。React + Vite 构建，产出纯静态文件。
+
+**当前线上地址：https://wwwww5555555.github.io/**（GitHub Pages，GitHub Actions 自动部署）
+
+> 注：原计划的 Debian 13 + Nginx + 樱花 FRP 自有服务器方案见文末「备选：自有服务器部署」，目前未启用。
 
 ## 本地开发
 
@@ -20,9 +24,34 @@ npm run preview  # 预览构建结果
   ```
 - **加分类**：复制一个 category 对象，给一个新的 `id`。
 - **链接规则**：只放官网 / GitHub，**不放下载直链**（不分发文件）。
-- 改完 `npm run build`，把新的 `dist/` 同步到服务器即可。
+- 改完提交推送即可，线上自动更新（见下）。
 
-## 部署到 Debian 13 服务器
+## 部署：GitHub Pages（当前生效）
+
+仓库：`github.com/wwwww5555555/wwwww5555555.github.io`
+
+**日常更新流程（改内容后）：**
+```bash
+git add -A
+git commit -m "更新工具清单"
+git push
+```
+push 到 `main` 后，`.github/workflows/deploy.yml` 会自动 `npm ci` → `npm run build` → 发布 `dist/`。
+约 30 秒后刷新 https://wwwww5555555.github.io/ 即可看到更新。不需要本地 `npm run build`，也不需要手动传文件。
+
+**工作流说明：**
+- 构建产物不入库（`.gitignore` 排除了 `dist/` 和 `node_modules/`），只提交源码
+- Pages 的 Source 已设为 **GitHub Actions**（仓库 Settings → Pages 可核对）
+- 若某次部署失败，在 Actions 页看日志；也可在 Actions 页手动 `Run workflow` 重发
+
+**换设备继续维护：**
+```bash
+git clone https://github.com/wwwww5555555/wwwww5555555.github.io.git
+cd wwwww5555555.github.io
+npm install    # 然后改 src/data.js → commit → push
+```
+
+## 备选：部署到 Debian 13 服务器（目前未启用）
 
 1. 安装 Nginx：
    ```bash
