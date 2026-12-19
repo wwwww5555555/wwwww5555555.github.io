@@ -14,7 +14,7 @@ export const SITE_DATA = {
       id: 'plugins',
       name: '插件 / AI Agent Skills',
       icon: '◈',
-      desc: '好用的插件，以及给 Claude Code / Cursor 用的技能包',
+      desc: '好用的插件，以及给 Claude Code / Cursor 用的 AI Agent Skills',
       tools: [
         {
           name: 'Claude Code',
@@ -37,8 +37,44 @@ export const SITE_DATA = {
         {
           name: 'awesome-claude-code',
           url: 'https://github.com/hesreallyhim/awesome-claude-code',
-          desc: 'Claude Code 相关资源的Awesome 合集',
+          desc: 'Claude Code 相关资源的 Awesome 合集',
           tags: ['AI', 'GitHub'],
+        },
+        {
+          name: 'Orca',
+          url: 'https://github.com/stablyai/orca',
+          desc: '开源多 Agent 桌面工作台，用 Git worktree 让多个 AI 并行开发',
+          tags: ['AI', '开源', '效率'],
+        },
+        {
+          name: 'grill',
+          url: 'https://github.com/nagi-studio/skills',
+          desc: '分轮追问你的计划直到重要未知暴露，给想法做压力测试',
+          tags: ['Skills', '思考'],
+        },
+        {
+          name: 'prove-it',
+          url: 'https://github.com/nagi-studio/skills',
+          desc: '让 agent 拿证据交差，而不是只说一句「做好了」',
+          tags: ['Skills', '质量'],
+        },
+        {
+          name: 'architect',
+          url: 'https://github.com/nagi-studio/skills',
+          desc: '技术选型：比较两三套方案并推荐一套，用于框架/数据库/部署决策',
+          tags: ['Skills', '架构'],
+        },
+        {
+          name: 'de-slop',
+          url: 'https://github.com/nagi-studio/skills',
+          desc: '给界面去 AI 味：截图对照清单逐条查、做减法',
+          tags: ['Skills', '设计'],
+        },
+        {
+          name: 'fy-code-animation',
+          url: 'https://gitee.com/Akillll-DuoHe/fy-code-animation',
+          desc: '把中文文案做成有表达、有统一审美、前后连贯的代码动画',
+          tags: ['Skills', '动画', '视频'],
         },
       ],
     },
